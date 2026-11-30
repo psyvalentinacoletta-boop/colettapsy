@@ -1,0 +1,14 @@
+# Header di sicurezza e cache per Netlify
+# (nessuna Content-Security-Policy: bloccherebbe facilmente Google Tag Manager / Google Ads)
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# Font e immagini: cambiano raramente, il browser può tenerli in cache a lungo
+/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+/valentina.jpg
+  Cache-Control: public, max-age=2592000
