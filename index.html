@@ -128,6 +128,13 @@
   #cookie-banner .btn.refuse:hover{background:var(--paper-2)}
   .linkbtn{background:none;border:0;color:#c3cfca;text-decoration:underline;cursor:pointer;font:inherit}
   .maplink{display:inline-block;margin-top:10px;font-size:.88rem;color:var(--accent-soft)}
+  .booking{margin-bottom:64px;padding-bottom:56px;border-bottom:1px solid rgba(217,185,138,.25)}
+  .booking>p{max-width:680px}
+  .booking-box{margin-top:26px;background:#fbf8f2;color:var(--ink);border:1px solid rgba(217,185,138,.45);padding:28px;min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .booking-box p{color:var(--ink-soft)!important;font-size:.92rem;max-width:560px;margin:0!important}
+  .booking-box .alt-link{font-size:.88rem;color:var(--accent)}
+  .booking-box.loaded{display:block;padding:16px;text-align:left}
+  @media(max-width:860px){.booking-box{padding:18px}.booking{margin-bottom:48px;padding-bottom:40px}}
 
   footer{background:#0f2220;color:#9fb0ab;font-size:.8rem;padding:30px 0;line-height:1.6}
   footer a{color:#c3cfca}
@@ -223,7 +230,7 @@
       <p class="note">Per i minori di 18 anni il percorso richiede il consenso informato di entrambi i genitori.</p>
     </div>
     <div>
-      <div class="step" data-n="01"><h3>Primo contatto</h3><p>Mi scrivi o mi chiami e fissiamo un colloquio conoscitivo.</p></div>
+      <div class="step" data-n="01"><h3>Primo contatto</h3><p>Prenoti online il colloquio conoscitivo, oppure mi scrivi o mi chiami e lo fissiamo insieme.</p></div>
       <div class="step" data-n="02"><h3>Colloquio conoscitivo</h3><p>Ascolto la tua richiesta, ti spiego come lavoro e valutiamo insieme se proseguire.</p></div>
       <div class="step" data-n="03"><h3>Il percorso</h3><p>Definiamo obiettivi, frequenza e durata. Verifichiamo periodicamente il cammino fatto.</p></div>
     </div>
@@ -254,11 +261,23 @@
 </section>
 
 <section id="contatti" class="contact">
+  <!-- PRENOTAZIONE ONLINE (widget MioDottore / Docplanner) -->
+  <div class="wrap booking" id="prenota">
+    <span class="eyebrow" style="color:var(--accent-soft)">Prenota online</span>
+    <h2>Prenota il colloquio conoscitivo</h2>
+    <p>Scegli giorno e orario tra quelli disponibili, in studio a Roma o online. Riceverai la conferma via email.</p>
+    <div class="booking-box" id="booking-box">
+      <p>Il calendario delle prenotazioni è fornito da MioDottore (Docplanner) e viene caricato solo se lo richiedi o se hai accettato i contenuti di terze parti.</p>
+      <button type="button" class="btn" id="booking-load">Mostra il calendario</button>
+      <a class="alt-link" href="https://www.miodottore.it/profilo/valentina-coletta2" target="_blank" rel="nofollow noopener">Oppure prenota direttamente su MioDottore ↗</a>
+    </div>
+  </div>
+
   <div class="wrap two">
     <div>
       <span class="eyebrow" style="color:var(--accent-soft)">Contatti</span>
-      <h2>Richiedi un colloquio</h2>
-      <p>Scrivimi per un primo contatto. Le informazioni che invii sono coperte da riservatezza. Per urgenze cliniche non utilizzare il modulo: rivolgiti al 112 o al pronto soccorso più vicino.</p>
+      <h2>Preferisci scrivermi?</h2>
+      <p>Scrivimi o chiamami per un primo contatto. Le informazioni che invii sono coperte da riservatezza. Per urgenze cliniche non utilizzare il modulo: rivolgiti al 112 o al pronto soccorso più vicino.</p>
       <ul class="info">
         <li><b>Telefono</b> <a href="tel:+393293882202" style="text-decoration:none">+39 329 38 82 202</a></li>
         <li><b>WhatsApp</b> <a href="https://wa.me/393293882202" target="_blank" rel="noopener" style="text-decoration:none">Scrivimi su WhatsApp</a></li>
@@ -334,7 +353,7 @@
 <div id="cookie-banner" role="dialog" aria-live="polite" aria-labelledby="cb-title">
   <button type="button" class="x" id="cb-close" aria-label="Chiudi senza accettare">×</button>
   <h2 id="cb-title">Cookie e contenuti di terze parti</h2>
-  <p>Questo sito utilizza cookie tecnici. Per misurare l’efficacia delle campagne pubblicitarie usa strumenti di Google (Google Tag Manager e Google Ads), che senza il tuo consenso inviano solo segnali anonimi senza cookie. Con il tuo consenso questi strumenti, e la mappa di Google Maps, possono installare cookie di terze parti. Chiudendo il banner con la X o scegliendo “Rifiuta” continui la navigazione senza cookie di terze parti. Puoi cambiare scelta in ogni momento da “Preferenze cookie” nel footer. Maggiori dettagli nell’<a href="/privacy.html#cookie">informativa cookie</a>.</p>
+  <p>Questo sito utilizza cookie tecnici. Per misurare l’efficacia delle campagne pubblicitarie usa strumenti di Google (Google Tag Manager e Google Ads), che senza il tuo consenso inviano solo segnali anonimi senza cookie. Con il tuo consenso questi strumenti, la mappa di Google Maps e il calendario di prenotazione di MioDottore possono installare cookie di terze parti. Chiudendo il banner con la X o scegliendo “Rifiuta” continui la navigazione senza cookie di terze parti. Puoi cambiare scelta in ogni momento da “Preferenze cookie” nel footer. Maggiori dettagli nell’<a href="/privacy.html#cookie">informativa cookie</a>.</p>
   <div class="row">
     <button type="button" class="btn" id="cb-accept">Accetta</button>
     <button type="button" class="btn refuse" id="cb-refuse">Rifiuta</button>
@@ -359,7 +378,18 @@
       box.innerHTML='<p>La mappa è un contenuto di Google e viene mostrata solo con il tuo consenso ai cookie di terze parti.</p><button type="button" class="btn" id="map-consent">Consenti e mostra la mappa</button>';
       document.getElementById('map-consent').addEventListener('click',function(){save(true);showMap();if(window.cookieTracking)window.cookieTracking.grant();banner.classList.remove('show');});
     }
-    function decide(ok){var prev=read();save(ok);banner.classList.remove('show');if(ok){showMap();if(window.cookieTracking)window.cookieTracking.grant();}else{hideMap();if(prev&&prev.maps&&window.cookieTracking)window.cookieTracking.revoke();}}
+    // Widget prenotazioni MioDottore: caricato solo su richiesta o con consenso ai contenuti di terze parti
+    var bBox=document.getElementById('booking-box');
+    function showBooking(){
+      if(!bBox||bBox.classList.contains('loaded'))return;
+      bBox.className='booking-box loaded';
+      bBox.innerHTML='<a id="zl-url" class="zl-url" href="https://www.miodottore.it/profilo/valentina-coletta2" rel="nofollow" data-zlw-doctor="valentina-coletta2" data-zlw-type="big_with_calendar" data-zlw-opinion="false" data-zlw-hide-branding="true" data-zlw-saas-only="true" data-zlw-a11y-title="Widget di prenotazione visite mediche">Prenota una visita</a>';
+      if(!document.getElementById('zl-widget-s')){var js=document.createElement('script');js.id='zl-widget-s';js.src='https://platform.docplanner.com/js/widget.js';document.body.appendChild(js);}
+      if(window.dataLayer)window.dataLayer.push({event:'booking_widget_open'});
+    }
+    var bl=document.getElementById('booking-load');
+    if(bl)bl.addEventListener('click',showBooking);
+    function decide(ok){var prev=read();save(ok);banner.classList.remove('show');if(ok){showMap();showBooking();if(window.cookieTracking)window.cookieTracking.grant();}else{hideMap();if(prev&&prev.maps&&window.cookieTracking)window.cookieTracking.revoke();}}
     document.getElementById('cb-accept').addEventListener('click',function(){decide(true);});
     document.getElementById('cb-refuse').addEventListener('click',function(){decide(false);});
     document.getElementById('cb-close').addEventListener('click',function(){decide(false);});
@@ -368,7 +398,7 @@
     if(mc)mc.addEventListener('click',function(){save(true);showMap();if(window.cookieTracking)window.cookieTracking.grant();banner.classList.remove('show');});
     var c=read();
     if(c===null){banner.classList.add('show');}
-    else if(c.maps){showMap();}
+    else if(c.maps){showMap();showBooking();}
   })();
   (function(){
     var r=document.getElementById('ritratto');
