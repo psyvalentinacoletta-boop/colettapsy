@@ -385,10 +385,15 @@
       bBox.className='booking-box loaded';
       bBox.innerHTML='<a id="zl-url" class="zl-url" href="https://www.miodottore.it/profilo/valentina-coletta2" rel="nofollow" data-zlw-doctor="valentina-coletta2" data-zlw-type="big_with_calendar" data-zlw-opinion="false" data-zlw-hide-branding="true" data-zlw-saas-only="true" data-zlw-a11y-title="Widget di prenotazione visite mediche">Prenota una visita</a>';
       if(!document.getElementById('zl-widget-s')){var js=document.createElement('script');js.id='zl-widget-s';js.src='https://platform.docplanner.com/js/widget.js';document.body.appendChild(js);}
-      if(window.dataLayer)window.dataLayer.push({event:'booking_widget_open'});
     }
+    // Segnale per Google Ads: una sola volta per visita, solo su interazione reale con la prenotazione
+    var bSent=false;
+    function bookingSignal(src){if(bSent)return;bSent=true;window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'booking_interaction',booking_source:src});}
     var bl=document.getElementById('booking-load');
-    if(bl)bl.addEventListener('click',showBooking);
+    if(bl)bl.addEventListener('click',function(){bookingSignal('mostra_calendario');showBooking();});
+    if(bBox)bBox.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.alt-link');if(a)bookingSignal('link_miodottore');});
+    // clic dentro il calendario (iframe): la finestra perde il focus a favore dell'iframe
+    window.addEventListener('blur',function(){setTimeout(function(){var el=document.activeElement;if(el&&el.tagName==='IFRAME'&&bBox&&bBox.contains(el))bookingSignal('calendario');},0);});
     function decide(ok){var prev=read();save(ok);banner.classList.remove('show');if(ok){showMap();showBooking();if(window.cookieTracking)window.cookieTracking.grant();}else{hideMap();if(prev&&prev.maps&&window.cookieTracking)window.cookieTracking.revoke();}}
     document.getElementById('cb-accept').addEventListener('click',function(){decide(true);});
     document.getElementById('cb-refuse').addEventListener('click',function(){decide(false);});
